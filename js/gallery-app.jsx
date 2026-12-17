@@ -1,5 +1,5 @@
 import InteractiveListPreview from './InteractiveListPreview';
-import {SpineAccordion} from './SpineAccordion';
+import {IndustryList} from './IndustryList';
 import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import '@astryxdesign/core/reset.css';
@@ -73,5 +73,4 @@ const industries=Array.from(previous.querySelectorAll('article'),(article,i)=>{
 });
 const shelf=document.createElement('div');
 previous.replaceWith(shelf);
-createRoot(shelf).render(<SpineAccordion className="sector-browser" aria-label="Industry applications"
-  items={industries} spine="clamp(52px,5vw,72px)"/>);
+createRoot(shelf).render(<IndustryList items={industries}/>);

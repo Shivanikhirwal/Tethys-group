@@ -1,6 +1,6 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
-import {SpineAccordion} from './SpineAccordion';
+import {IndustryList} from './IndustryList';
 
 const section=document.querySelector('#industries');
 const template=document.createElement('template');
@@ -27,5 +27,4 @@ const title=document.createElement('div');
 title.append(...header.childNodes);
 header.append(title);
 section.replaceChildren(header,mount);
-createRoot(mount).render(<SpineAccordion className="sector-browser" aria-label="Industry applications"
-  items={items} spine="clamp(52px,5vw,72px)"/>);
+createRoot(mount).render(<IndustryList items={items}/>);

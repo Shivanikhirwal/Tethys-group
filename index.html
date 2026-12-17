@@ -43,9 +43,8 @@
     <script type="module" src="js/group-view.js"></script>
     <link rel="stylesheet" href="css/site-frame.css?v=1">
 <link rel="stylesheet" href="css/preview.css">
-<script defer src="js/gallery.js?v=industries3"></script>
-<script defer src="js/factory.js"></script>
-<link rel="stylesheet" href="css/sections.css"></head>
+<script defer src="js/gallery.js?v=uses4"></script>
+<link rel="stylesheet" href="css/sections.css?v=read4"></head>
 
 <body id="top" class="homepage"><a class="tc-skip" href="#main-content">Skip to content</a>
     <header class="mast"><a class="brand" href="index.html" aria-current="page"><img src="images/group-identity.png"
@@ -311,7 +310,7 @@
                             in Bhilai. The dispatch team coordinates each delivery with the customer’s unloading
                             schedule.</p>
                     </div>
-                <a class="factory-study" href="hairline-factory.html?play=1" target="_blank" rel="noopener" aria-label="Play interactive factory illustration in a new tab"></a>
+                
                 </div><a class="area-link" href="group-companies.html#hydrocarbon"
                     aria-label="Explore pitch melting at Tethys Hydrocarbon"></a>
             </section>
@@ -439,12 +438,12 @@
                         </div>
                     </div>
                     <form id="business">
-                        <h3 class="wide">Tell us what you need</h3><span id="contact-form"></span><label>Full name
-                            *<input name="name" autocomplete="name" maxlength="90" pattern=".*\S.*"
-                                required></label><label>Work email *<input name="email" type="email"
-                                autocomplete="email" required></label><label>Company<input name="company"
-                                autocomplete="organization"></label><label>Phone / WhatsApp<input name="phone"
-                                type="tel" autocomplete="tel"></label><label>Product<select id="interest"
+                        <h3 class="wide">Contact details</h3><span id="contact-form"></span><label>Full name
+                            *<input name="name" placeholder="Your full name" autocomplete="name" maxlength="90" pattern=".*\S.*"
+                                required></label><label>Work email *<input name="email" placeholder="you@company.com" type="email"
+                                autocomplete="email" required></label><label>Company<input name="company" placeholder="Company name"
+                                autocomplete="organization"></label><label>Phone / WhatsApp<input name="phone" placeholder="+91"
+                                type="tel" autocomplete="tel"></label><h3 class="wide">Order details</h3><label>Product<select id="interest"
                                 name="product">
                                 <option>Coal Tar Pitch</option>
                                 <option>Specialty Feedstock</option>
@@ -454,13 +453,12 @@
                                 <option>Naphthalene</option>
                                 <option>Pitch melting</option>
                                 <option selected>Other / not sure</option>
-                            </select></label><label>Monthly volume (MT)<input name="volume" type="number" step="any"
-                                min="0"></label><label class="wide">Subject<input name="subject"
-                                maxlength="140"></label><label class="wide">Your requirements *<textarea name="message"
+                            </select></label><label>Monthly volume (MT)<input name="volume" placeholder="Tonnes per month" type="number" step="any"
+                                min="0"></label><label class="wide">Subject<input name="subject" placeholder="Optional"
+                                maxlength="140"></label><label class="wide">Your requirements *<textarea name="message" placeholder="Include the grade, delivery location and preferred date."
                                 required rows="4" maxlength="900"></textarea></label>
                         <div class="wide">
-                            <p class="helper">Required fields have an asterisk. Review and send your draft in your email
-                                app.</p><button class="primary">Prepare email</button>
+                            <p class="helper">* Required fields. You’ll review and send the quote request in your email app.</p><button class="primary">Create email draft <span aria-hidden="true">→</span></button>
                             <div role="status"><a id="draft" hidden>Open email draft to review and send</a></div>
                         </div>
                     </form>
