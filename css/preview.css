@@ -1,0 +1,44 @@
+/* Hallmark · Tethys · scope: component · theme: existing · posture: restrained · material: product photos */
+:root {
+  --catalog-ink: #f7f9fc;
+  --catalog-rule: rgb(255 255 255 / 34%);
+  --catalog-tint: rgb(255 255 255 / 10%);
+  --catalog-focus: #c4ef86;
+  --catalog-dark: #08090a;
+}
+.camp .materials .cap,.product-tools {display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.product-tools {min-height:48px}
+.product-tools>div:first-child {background:var(--catalog-ink);border-radius:24px;padding:4px;color:var(--catalog-dark);color-scheme:light}
+.camp .materials .kicker {flex-wrap:wrap;row-gap:4px}
+.camp .materials.listing :is(.rail-nav,.material-track),.product-index:empty {display:none}
+.product-index:not(:empty) {color:var(--catalog-ink)}
+.product-rows input {width:100%;height:48px;border:1px solid var(--catalog-rule);border-radius:6px;background:var(--catalog-tint);color:inherit;padding-inline:16px;font:inherit;margin-bottom:12px}
+.product-rows input::placeholder {color:inherit;opacity:.85}
+.product-rows a {display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-bottom:1px solid var(--catalog-rule);color:inherit;font-size:clamp(16px,1.5vw,20px);font-weight:500}
+.product-rows a svg {margin-left:auto}
+.product-rows a img {width:44px;height:40px;object-fit:cover;border-radius:4px}
+.product-rows button {color:inherit;text-decoration:underline;min-height:44px}
+.camp .product-rows p {color:inherit}
+.camp #plant .block {display:flex;align-items:center;justify-content:space-between;gap:32px}
+.camp #plant .factory-study {position:relative;z-index:5;flex:none;width:min(300px,35%);background:var(--catalog-ink);color:var(--catalog-dark);border:1px solid var(--catalog-rule);border-radius:8px;overflow:clip}
+.camp :is(.materials,#plant) :focus-visible {outline:3px solid var(--catalog-focus);outline-offset:3px}
+@media(max-width:760px){
+  .camp #plant .block {flex-direction:column;align-items:start}
+  .camp #plant .factory-study {width:min(100%,280px)}
+  .product-tools {width:100%;justify-content:space-between;gap:8px}
+  .camp .materials .cap {flex-direction:column;align-items:start}
+}
+.camp #plant .block{position:relative;z-index:3;pointer-events:none}.camp #plant a.factory-study{display:block;pointer-events:auto}.camp #plant a.factory-study:empty{display:none}
+
+.product-rows :is(button,a):active{opacity:.8}.product-rows button:disabled{background:var(--catalog-tint);color:var(--catalog-rule);cursor:not-allowed}.product-rows button:hover{text-decoration-thickness:2px}
+#materials {scroll-margin-top:var(--head,120px)}
+.interactive-products {display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.product-rows {position:relative}
+.product-rows a {position:relative;z-index:1}
+.product-highlight {position:absolute;inset:0 0 auto;pointer-events:none;background:var(--catalog-ink);border-radius:4px}
+.product-stage {position:relative;overflow:clip;border-radius:8px;min-height:240px}
+.product-stage div,.product-stage img {position:absolute;inset:0}
+.product-stage img {width:100%;height:100%;object-fit:cover}
+.product-stage>div {inset:-12px}
+.product-reveal {visibility:hidden}
+@media(max-width:760px),(pointer:coarse){.interactive-products{grid-template-columns:100%;gap:0}.product-stage{display:none}}

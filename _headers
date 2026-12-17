@@ -1,0 +1,17 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+/.DS_Store
+  X-Robots-Tag: noindex
+
+/prepros-6.config
+  X-Robots-Tag: noindex
+
+/index.backup.html
+  X-Robots-Tag: noindex
+
+/main.html
+  X-Robots-Tag: noindex

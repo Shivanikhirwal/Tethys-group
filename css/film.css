@@ -1,0 +1,22 @@
+﻿#start{height:auto;aspect-ratio:1920/850;max-width:1920px;margin:auto;background:#092441 url(../film/bhilai-cinema.webp) center/contain no-repeat}
+#start:after{content:none}
+#start video{object-fit:contain}
+#start .film-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#start .film-toggle{position:absolute;bottom:14px;right:16px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#061a30a8;color:white;border:1px solid #ffffff70;cursor:pointer;transition:opacity .2s}
+#start .film-toggle:before{content:"";border:7px solid transparent;border-left:11px solid currentColor;border-right:0;margin-left:3px}
+#start .playing:before{box-sizing:content-box;width:5px;height:14px;border:solid currentColor;border-width:0 4px;margin:0}
+@media(hover:hover){
+ #start:not(:hover) .playing:not(:focus){opacity:0}
+}
+@media(max-width:720px) and (orientation:portrait){
+ #start{aspect-ratio:7/6;background-image:url(../film/bhilai-phone.webp);background-size:cover}
+ #start video{object-fit:cover}
+}
+#samples{font-family:Roboto,Arial,sans-serif}
+#samples :is(h2,.line){font-family:inherit}
+#samples h2{font-weight:700;letter-spacing:-.035em;line-height:1.12}
+body.homepage #plant.operations:before{background-image:linear-gradient(90deg,#081a33fa 5%,#0d2546e3 36%,#0e284720 82%),url(../images/about-refinery.webp)}
+body.homepage .people:before{background-image:linear-gradient(#0a1931ed,#101725f7),url(../images/mission-companies.webp)}
+@media(max-width:800px){
+ body.homepage #plant.operations:before{background-image:linear-gradient(90deg,#081a33f5,#0d2546b3),url(../images/about-refinery.webp)}
+}

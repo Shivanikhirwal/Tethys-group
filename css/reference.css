@@ -1,0 +1,155 @@
+/* Corporate homepage below the product presentation */
+.homepage .camp{--blue:#1e3574;--accent:#29692f;--paper:#f7f8fa}
+.homepage .camp :is(h2,h3) a{color:inherit;text-decoration:none}
+.homepage .camp :is(#applications article,.triptych article,.commitment,.updates article,.client-slide){position:relative}
+.homepage .camp .area-link,.homepage .camp :is(#applications,.updates,.client-slide) h3 a:after{content:"";position:absolute;inset:0;z-index:2}
+
+.homepage .camp .triptych article>div{padding-bottom:48px}
+.homepage .camp :is(.area-link:focus-visible,h3 a:focus-visible:after){outline:3px solid var(--stem);outline-offset:-5px;box-shadow:inset 0 0 0 6px white}
+.homepage .camp :is(h2 a:hover,h3 a:hover,.operations:hover h2,.commitment:hover h2,.triptych article:hover h3){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+.homepage main>.camp{background:linear-gradient(110deg,#d7e6ee,#f5f9fc 50%,#e8efdd)}
+.camp .operations{position:relative;isolation:isolate;overflow:hidden;background:#102648}
+.operations:before{content:"";position:absolute;inset:-14% 0;z-index:-1;background:linear-gradient(90deg,#081a33fa 5%,#0d2546e3 36%,#0e284720 82%),url(../images/tc-refinery.webp) center 54%/cover}
+.operations .block>div{max-width:480px}
+.camp .operations .block{padding-block:clamp(62px,8vw,140px)}
+.camp .operations :is(h2,p){color:white}
+.camp .operations h2{font-size:clamp(34px,3.6vw,59px)}
+.camp .operations p{font-size:16px;line-height:1.75;text-shadow:0 1px 3px #091831}
+.camp .operations .kicker{color:var(--leaf)}
+.camp .operations .primary{background:var(--leaf);color:#10213a}
+.camp .operations .primary:hover{background:white}
+.camp .support{background:linear-gradient(115deg,#d8e8ef,#eff4f7 52%,#dfe8ce)}
+.camp .materials{background:linear-gradient(115deg,#142e5a,#102036)}
+.camp .materials h2{color:white}
+.camp .materials .kicker{color:var(--leaf)}
+.camp .rail-nav button{background:#ffffff1a;border:1px solid #ffffff7a}
+.camp .material-track img{background:white}
+.homepage #clients,.homepage #clients .client-feedback{background:linear-gradient(112deg,#e0ecf4,#f0f7f9 65%,#ebf2e0)}
+.homepage #clients .grade{background:#d3e3ef}
+.homepage #clients .grade img{box-shadow:0 8px 26px #152b4714}
+.homepage #clients .grade .company-name{font-size:clamp(16px,1.5vw,25px)}
+.homepage .camp #enquiry{background:linear-gradient(#101725 110px,#deebf0 110px)}
+.homepage .camp #lab{background:linear-gradient(110deg,#101725,#172f55)}
+.homepage .camp .markets:before{opacity:.8}
+@media(max-width:820px){
+ .operations:before{background:linear-gradient(90deg,#081a33f5,#0d2546b3),url(../images/tc-refinery.webp) center/cover}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  .operations,.commitment,.triptych article{view-timeline:--pass block}
+  .operations:before{animation:plant-pan linear both;animation-timeline:--pass}
+  .camp .commitment>img{animation:tree-pan linear both;animation-timeline:--pass}
+  .triptych article img{animation:material-zoom linear both;animation-timeline:--pass}
+ }
+}
+@keyframes plant-pan{from{transform:translateY(-9%) scale(1.12)}to{transform:translateY(9%) scale(1)}}
+@keyframes tree-pan{from{translate:0 10%}to{translate:0 -5%}}
+@keyframes material-zoom{from{transform:scale(1.2)}65%,to{transform:scale(1)}}
+.camp .block{padding-block:clamp(44px,5vw,84px)}
+.camp .bound{width:min(1100px,100% - 2 * var(--gap))}
+.camp .cap h2{margin:0}
+.camp .cap{margin-bottom:32px}
+.camp .primary,.camp .triptych .more{font-size:13px;min-height:40px;padding:11px 20px}
+.camp .primary{background:var(--accent)}
+.camp .primary:hover{background:var(--night)}
+.camp .kicker{font-size:11px;color:var(--accent)}
+.camp p,.camp article p{font-size:14px;line-height:1.65}
+.camp h2{font-size:clamp(27px,2.55vw,40px)}
+.intro,.support,.materials{background:var(--paper)}
+.markets{position:relative;isolation:isolate}
+.markets:before{content:"";position:absolute;top:0;right:94%;height:95%;width:30%;z-index:-1;background:repeating-linear-gradient(45deg,transparent 0 42px,#eaeef2 43px,transparent 44px),repeating-linear-gradient(-45deg,transparent 0 42px,#eaeef2 43px,transparent 44px);mask-image:linear-gradient(135deg,#000,transparent 70%)}
+.applications{display:grid;grid-template-columns:1fr 3fr;gap:24px}
+.applications button{display:block;width:100%;min-height:45px;font-size:14px;font-weight:600;color:var(--muted);background:white;border-bottom:1px solid var(--edge);padding:8px}
+.applications button:hover{color:var(--accent);background:#f1f6e9}
+.applications button[aria-pressed=true]{background:var(--accent);color:white;clip-path:polygon(0 0,100% 0,100% 78%,96% 100%,0 100%)}
+#applications{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#applications article:not([hidden]){display:flex;flex-direction:column;border:0;border-radius:0;background:none;box-shadow:none;padding:6px 0 0}
+#applications article[hidden]{display:none}
+#applications h3{font-size:18px;margin:12px 0}
+#applications h3 a{color:var(--ink)}
+#applications h3 a:hover{color:var(--accent)}
+#applications svg{color:var(--accent)}
+#applications img{width:100%;height:105px;object-fit:cover;margin-top:auto;clip-path:polygon(0 0,100% 0,100% 80%,92% 100%,0 100%)}
+.camp .story{grid-template-columns:1fr 1.08fr;gap:7%}
+.mosaic{grid-template-rows:1fr 1fr;gap:10px}
+.mosaic img:first-child{clip-path:none;height:84%}
+.mosaic img:nth-child(2){width:128%;max-width:none;margin-left:-28%;border:7px solid var(--paper)}
+.mosaic>div{background:var(--group);text-align:center}
+.camp .division img.unit-mark{padding:6px;background:white;height:48px}
+.camp #lab.figures dl.bound{padding-block:clamp(30px,3vw,58px)}
+.figures:before{opacity:.27}
+.camp .triptych article{border:0}
+.triptych img{aspect-ratio:1.68}
+.triptych article>div{margin:-32px 9% 0 0;padding:44px 22px 22px;background:white;clip-path:polygon(0 -40px,100% -40px,100% calc(100% - 58px),calc(100% - 74px) 100%,0 100%)}
+.camp .triptych article{background:none}
+.triptych article>div>span{border:4px solid white;background:#eff5fa}
+.triptych article:first-child>div>span{color:white;background:var(--accent)}
+.camp .triptych article .more,.camp .triptych article:first-child .more,.camp .triptych article:first-child .more:after{color:var(--ink);background:white}
+.camp .triptych article .more{padding-inline:12px;border:1px solid var(--edge)}
+.camp .commitment{margin-block:clamp(64px,8vw,130px) clamp(48px,5vw,86px)}
+.camp .commitment>div{padding:9% 13% 9% 8%;margin-right:-11%}
+.camp .commitment li{background:#ffffff1a;border:1px solid #ffffff40;padding:10px;font-size:13px}
+.commitment li:before{color:var(--leaf)}
+.commitment img{transform:translateY(-9%)}
+.camp #enquiry{background:linear-gradient(var(--night) 110px,white 110px)}
+.camp #enquiry .pair{padding-top:0;filter:drop-shadow(0 10px 20px #10182710)}
+.camp #business{gap:10px;padding:28px}
+.camp #business :is(input,textarea,select){min-height:39px;margin-top:3px;padding:7px 10px;border-color:#cbd4de}
+.camp #business textarea{height:72px}
+.camp #business label,.camp #business .helper{font-size:13px}
+.camp #business h3{text-align:center}
+.rail-nav{display:flex;gap:8px}
+.rail-nav button{border-radius:50%;background:var(--group);color:white;font-size:22px;width:44px;height:44px}
+.rail-nav button:hover{background:var(--accent)}
+.material-track{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:20px;padding-inline:max(var(--gap),(100% - 1100px)/2);scroll-padding-inline:max(var(--gap),(100% - 1100px)/2)}
+.material-track a{flex:0 0 clamp(250px,25vw,350px);position:relative;scroll-snap-align:start;padding-bottom:20px}
+.material-track img{width:100%;aspect-ratio:1.18;object-fit:cover}
+.material-track span{position:absolute;bottom:0;left:6%;right:6%;padding:18px;background:white;color:var(--night);font-size:17px;font-weight:700;clip-path:polygon(0 0,100% 0,100% 65%,92% 100%,0 100%)}
+.material-track a:hover span{background:var(--group);color:white}
+#clients{display:flex;flex-direction:column}
+#clients .partner-list{order:3;background:var(--night);padding:30px 5%;gap:12px;border:none}
+#clients .partner-list button{padding:12px;background:white;border:0}
+#clients .partner-list img{height:64px}
+#clients .client-feedback{background:white;color:var(--night)}
+#clients .grade{background:var(--paper);color:var(--group)}
+#clients .assessment :is(h3,.more){color:var(--night)}
+#clients .assessment .kicker{color:var(--accent)}
+
+
+#clients .client-head{margin-bottom:20px}
+#clients .grade b{color:var(--accent)}
+@media(max-width:960px){
+ .applications,.camp .story{grid-template-columns:1fr}
+ .camp .story{gap:32px}
+ .applications [role=group]{display:flex;flex-wrap:wrap}
+ .applications button{width:auto;flex:1 1 125px}
+ .mosaic img:first-child{height:100%}
+ .mosaic img:nth-child(2){width:100%;margin:0;border:0}
+ .triptych article>div{margin-right:0;padding-inline:14px}
+ .camp #enquiry .pair{filter:none}
+}
+@media(max-width:760px){
+ #applications{grid-template-columns:1fr}
+ #applications article:not([hidden]){display:grid;grid-template-columns:1fr 90px;column-gap:14px;align-items:center}
+ #applications img{grid-area:1/2/2/3;height:64px;margin:auto}
+ #applications article p{margin-top:10px}
+ #applications svg{display:none}
+ #applications p{margin:0;grid-column:1/-1}
+ #applications h3{margin:0}
+ .camp .commitment>div{margin:0;padding:30px 22px}
+ .commitment img{transform:none}
+ .camp #business{padding:24px 12px}
+ .camp #enquiry .pair{padding-bottom:16px}
+ #clients .partner-list{gap:6px;padding:16px 3%}
+ #clients .partner-list button{padding:5px}
+ #clients .partner-list img{height:52px}
+ .material-track a{flex-basis:74%}
+ .camp .triptych article>div{margin-right:6%;padding-inline:20px}
+}
+
+
+.homepage .applications button[aria-pressed=true],.homepage .camp #business button.primary{background:var(--leaf-gradient);color:#07111e}
+.homepage .camp #business button.primary:hover{background:var(--group);color:white}
+.homepage .camp #applications svg{color:var(--stem)}
+.homepage .camp .partner-list button:after{background:var(--leaf-gradient)}
+.homepage .triptych article:first-child>div>span{background:var(--stem)}

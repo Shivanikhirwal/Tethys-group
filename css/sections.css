@@ -1,0 +1,83 @@
+:root{
+  --tg-blue:#102c53;
+  --tg-night:#0b213e;
+  --tg-lime:#b9e675;
+  --tg-paper:#f5f8fb;
+  --tg-line:#c8d4df;
+  --tg-white:#fff;
+  --tg-faint:#c7d4e4;
+  --tg-rule:#ffffff38;
+}
+#industries,#site-footer{scroll-margin-top:var(--head,110px)}
+#industries:before{display:none}
+#industries .cap{margin-bottom:28px}
+.sector-browser{container-type:inline-size}
+.industry-shelf{display:flex;height:clamp(414px,36vw,510px);border:1px solid var(--tg-line);overflow:clip;background:var(--tg-paper)}
+.industry-pane{min-width:var(--spine);position:relative;overflow:clip;transition:flex-basis .55s cubic-bezier(.22,1,.36,1)}
+.industry-pane+.industry-pane{border-left:1px solid var(--tg-line)}
+#industries .industry-pane button{position:absolute;inset:0 auto 0 0;width:var(--spine);display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:center;padding:24px 0;color:var(--tg-blue);font-size:clamp(18px,1.55vw,22px);font-weight:500;letter-spacing:-.02em;background:transparent;border:none;border-radius:0}
+#industries .industry-pane button[aria-expanded=true]{background:var(--tg-blue);color:var(--tg-white)}
+.industry-pane button span{writing-mode:vertical-rl;transform:rotate(180deg)}
+#industries .industry-pane small{display:block;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.05em}
+#industries small:before{content:none}
+#industries .industry-pane{scroll-margin-top:calc(var(--head,100px) + 16px)}
+.industry-pane button[aria-expanded=true] small{color:var(--tg-lime)}
+.industry-art{position:absolute;inset:0 0 0 var(--spine);background:var(--tg-night);opacity:0;visibility:hidden;transition:opacity .4s ease}
+.industry-pane[data-open=true] .industry-art{opacity:1;visibility:visible}
+.industry-art img{width:100%;height:100%;object-fit:cover;display:block}
+.industry-art>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;align-items:start;padding:clamp(24px,3vw,44px);background:linear-gradient(transparent 20%,#06172dc9 64%,#06172dfc)}
+#main-content #industries .industry-art p{margin:0 0 16px;max-width:54ch;font-size:clamp(16px,1.3vw,19px);line-height:1.5;text-align:left;color:var(--tg-white)}
+#industries .industry-art a{display:inline-flex;align-items:center;gap:18px;padding:12px 18px;min-height:44px;background:var(--tg-lime);color:var(--tg-night);font-weight:600;font-size:15px}
+#industries .industry-art a:hover{background:var(--tg-white)}
+#industries button:focus-visible{outline:3px solid var(--tg-lime);outline-offset:-5px}
+#industries .industry-art a:focus-visible,#site-footer a:focus-visible{outline:3px solid var(--tg-lime);outline-offset:4px}
+@container(max-width:810px){
+  .industry-shelf{height:auto;flex-direction:column}
+  .industry-pane{min-height:56px;flex-basis:auto!important}
+  .industry-pane+.industry-pane{border:0;border-top:1px solid var(--tg-line)}
+  #industries .industry-pane button{position:relative;width:100%;height:56px;flex-direction:row;padding:0 16px}
+  .industry-pane button span{writing-mode:horizontal-tb;transform:none}
+  .industry-art{display:none;position:static}
+  .industry-pane[data-open=true] .industry-art{display:block}
+  .industry-art img{height:clamp(145px,44vw,265px)}
+  .industry-art>div{position:static;padding:20px;background:var(--tg-blue)}
+}
+#site-footer{background:var(--tg-night);color:var(--tg-white);padding:0;text-align:left;line-height:1.5}
+#site-footer .ft-wrap{width:min(92%,1400px);margin:auto;padding-top:clamp(40px,5vw,76px);container-type:inline-size}
+.ft-main{display:grid;grid-template-columns:1.24fr .86fr 1fr 1.13fr 1.15fr;gap:clamp(20px,3vw,54px)}
+.ft-main>div{display:flex;flex-direction:column;align-items:start;min-width:0}
+#site-footer :is(a,address,p,strong){color:var(--tg-faint);font-size:clamp(14px,1.05vw,16px);line-height:1.5;font-style:normal;overflow-wrap:anywhere;text-align:left;letter-spacing:normal;margin:0;padding:4px 0;font-weight:400}
+#site-footer h3{color:var(--tg-white);font-size:18px;line-height:1.3;font-weight:600;margin:0 0 18px}
+#site-footer strong{font-weight:600;color:var(--tg-white)}
+#site-footer a+strong{margin-top:12px}
+#site-footer a:hover{color:var(--tg-lime);text-decoration:underline;text-underline-offset:4px}
+#site-footer a.ft-brand{background:var(--tg-white);display:block;padding:10px 14px;margin-bottom:16px;max-width:205px;border-radius:4px}
+.ft-brand img{display:block;width:100%;height:auto}
+#site-footer .footer-quick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+#site-footer .footer-quick a{display:grid;place-items:center;border:1px solid var(--tg-rule);width:42px;height:42px;border-radius:50%}
+#site-footer .footer-quick a:hover{border-color:currentColor}
+#site-footer .footer-quick svg{width:18px;height:18px}
+#site-footer .ft-sign{margin:5cqw 0 3cqw;font-size:13.5cqw;font-weight:900;line-height:1;letter-spacing:-.047em;white-space:nowrap;text-align:center;color:#91b7da;background:linear-gradient(110deg,#83add9b5,#c3edffa1),url(../images/about-refinery.webp) center 46%/cover;background-clip:text;-webkit-text-fill-color:transparent}
+.ft-baseline{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--tg-rule);font-size:14px;color:var(--tg-faint);padding:20px 0}
+#site-footer .ft-baseline a{color:var(--tg-lime);white-space:nowrap;min-height:44px;display:flex;align-items:center}
+@container(max-width:1030px){
+  .ft-main{grid-template-columns:repeat(4,1fr)}
+  .ft-contact{grid-column:1/-1;display:flex;flex-flow:row wrap;align-items:center;gap:20px;border-bottom:1px solid var(--tg-rule);padding-bottom:20px}
+  .ft-contact p{max-width:26ch}
+  #site-footer .ft-contact :is(.ft-brand,.footer-quick){margin:0}
+}
+@container(max-width:745px){
+  .ft-main{grid-template-columns:1fr 1fr;row-gap:32px}
+  .ft-contact{column-gap:24px;row-gap:12px}
+  #site-footer .ft-sign{margin-block:36px 24px}
+  .ft-baseline{font-size:12px}
+}
+@container(max-width:460px){
+  .ft-main{gap:26px 16px}
+  .ft-main>div:last-child{grid-column:1/-1}
+  .ft-main>div:nth-child(4){grid-column:1/-1}
+  #site-footer .ft-contact p{max-width:none}
+  #site-footer .ft-main a:not(.ft-brand){padding-block:8px}
+  #site-footer h3{margin-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){.industry-pane,.industry-art{transition:none}}

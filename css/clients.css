@@ -1,0 +1,54 @@
+#clients{background:white;width:100%;padding-top:clamp(44px,5vw,86px)}
+.client-head{padding-inline:5vw;text-align:center}
+.camp .client-head .kicker{justify-content:center}
+.partner-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:36px;border-top:1px solid var(--edge)}
+.camp .partner-list button{position:relative;display:grid;place-items:center;min-width:0;padding:28px 8%;border-right:1px solid var(--edge)}
+.partner-list button:after{content:"";position:absolute;bottom:0;left:0;right:0;height:5px;background:var(--stem);transform:scaleX(0);transition:transform .24s ease-out}
+.partner-list button[aria-pressed=true]:after{transform:scaleX(1)}
+.partner-list button[aria-pressed=true]{background:#f3f8fc}
+.partner-list img{width:100%;max-width:174px;min-width:0;height:clamp(68px,6vw,104px);object-fit:contain;mix-blend-mode:multiply;transition:transform .2s ease-out}
+.partner-list button:first-child img{max-width:144px}
+.camp .partner-list button:focus-visible{outline-offset:-5px}
+@media(hover:hover){.partner-list button:hover img{transform:scale(1.05)}}
+.client-feedback{background:var(--night);color:white;position:relative;overflow:hidden}
+#client-panel{display:grid;touch-action:pan-y pinch-zoom}
+.client-slide{display:grid;grid-area:1/1;grid-template-columns:28% 1fr;min-width:0}
+.client-slide[aria-hidden=true]{visibility:hidden;pointer-events:none}
+.grade{background:var(--group);display:flex;align-items:center;justify-content:center;gap:14px;clip-path:polygon(0 0,100% 0,calc(100% - 4vw) 100%,0 100%);padding:30px 5vw 30px 2vw}
+.grade span{font-size:22px;font-weight:600}
+.grade b{font:800 clamp(84px,8vw,150px)/1 Roboto,sans-serif;color:var(--leaf)}
+.grade .company-name{font-size:clamp(26px,2.7vw,54px);font-weight:700;letter-spacing:-.03em;line-height:1.15;text-align:center;text-wrap:balance}
+.assessment{align-self:center;padding:clamp(40px,4vw,80px) 8vw clamp(36px,3.5vw,72px) 4vw}
+.camp .assessment h3{font-size:clamp(22px,2.15vw,44px);line-height:1.25;color:white;margin:14px 0;text-wrap:balance}
+.camp .assessment .kicker,.camp .assessment .more:after{color:var(--leaf)}
+.camp .assessment .kicker:before{background:var(--leaf);border-color:var(--leaf);box-shadow:none}
+.camp .assessment .more{color:white}
+
+
+
+
+
+@media(max-width:960px){
+.partner-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.camp .partner-list button{padding:18px;border-bottom:1px solid var(--edge)}
+
+
+.assessment{padding:36px 5vw 36px 4vw}
+}
+@media(max-width:650px){
+.camp .partner-list button{padding:14px 10px}
+.partner-list img{height:52px}
+.client-slide{display:flex;flex-direction:column}
+.grade{align-self:start;padding:12px 44px 12px 6vw;min-height:80px;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.grade b{font-size:54px}
+.grade span,.grade .company-name{font-size:18px}
+.assessment{padding:24px 6vw 28px;align-self:stretch}
+.camp .assessment .kicker{font-size:11px;letter-spacing:.04em}
+.camp .assessment h3{font-size:21px}
+
+}
+@media(prefers-reduced-motion:reduce){.partner-list button:after{transition:none}}
+
+
+.camp .loop-toggle{position:absolute;z-index:4;inset:auto 12px 12px auto;padding:12px 16px;background:var(--group);color:white}
+.camp .loop-toggle:not(:focus-visible){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;pointer-events:none}

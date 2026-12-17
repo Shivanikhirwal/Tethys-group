@@ -1,0 +1,30 @@
+﻿.group-view{overflow:hidden;background:radial-gradient(ellipse at 50% 32%,white 12%,transparent 67%),linear-gradient(115deg,#e8f0f9,#f6f9fb 48%,#f0f5e6)}
+.group-view .block{padding-block:clamp(36px,4vw,68px)}
+#main-content .group-view #group-heading{text-align:center;margin:0 0 clamp(12px,1.4vw,24px);font-size:clamp(38px,4.6vw,76px);letter-spacing:-.045em}
+.group-view #group-heading a{display:inline-block;position:relative;color:var(--group);text-decoration:none;text-shadow:0 2px 0 white,0 5px 12px #1e357417}
+.group-view #group-heading svg{display:block;width:100%;height:.43em;margin:.02em auto 0}
+@media(prefers-reduced-motion:no-preference){.group-view #group-heading svg{transition:transform .4s ease}.group-view #group-heading a:is(:hover,:focus-visible) svg{transform:scaleX(1.12)}}
+.group-view #group-heading span{color:var(--stem)}
+.group-model{width:100%;margin:0;aspect-ratio:3.24;display:block;height:auto;pointer-events:none;background:radial-gradient(ellipse 19% 6% at 26% 90%,#1e35742b,transparent),radial-gradient(ellipse 19% 6% at 74% 90%,#193f372b,transparent)}
+.group-model[hidden]{display:none}
+.group-view .twins{gap:7%;margin:10px 5% 0}
+.group-model[hidden]+.twins{margin-top:36px}
+.group-view .twins .unit{background:none;border:0;box-shadow:none;transform:none;overflow:visible}
+.group-view .unit>div{display:flex;flex-flow:row;align-items:center;gap:18px;flex:none;padding:0}
+.group-view .unit .unit-heading{padding:16px 0;border-top:2px solid var(--group)}
+.group-view .unit+ .unit .unit-heading{border-color:var(--stem)}
+.group-view .unit img.unit-mark{width:68px;height:48px;margin:0;mix-blend-mode:multiply;background:transparent;object-position:center}
+.group-view .unit .kicker{margin:0 0 5px 2px}
+.group-view .unit h3{margin:0}
+.group-view .unit p{margin:0 0 18px;max-width:none}
+.group-view .unit .unit-base{margin-top:auto;border-top:1px solid var(--edge);padding-top:16px}
+.group-view .unit img.feature{width:24%;aspect-ratio:1.45;flex:none}
+.group-view .unit address{font:var(--type-copy);color:var(--copy-ink);margin:0}
+.group-view .unit .more{min-height:30px;margin-top:4px}
+@media(max-width:800px){
+ .group-view .twins{grid-template-columns:1fr;gap:28px}
+ .group-view .unit>div{gap:12px}
+ .group-view .unit img.unit-mark{width:52px;height:42px}
+
+ .group-view .unit img.feature{aspect-ratio:1}
+}

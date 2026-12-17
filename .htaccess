@@ -1,0 +1,30 @@
+# Apache Security & Deployment Protection for Tethys Chem
+Options -Indexes
+
+# Block exposure of build configs, backups, and OS metadata
+<FilesMatch "^(\.DS_Store|prepros-6\.config|readme\.txt|index\.backup\.html|main\.html)$">
+  Require all denied
+</FilesMatch>
+
+RedirectMatch 404 ^/scss/
+
+# Modern Security Headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# SEO 301 Redirects for legacy template stub pages
+Redirect 301 /about.html /about-us.html
+Redirect 301 /contact.html /contact-us.html
+Redirect 301 /blog.html /sustainability.html
+Redirect 301 /blog-single.html /sustainability.html
+Redirect 301 /project.html /products-services.html
+Redirect 301 /services.html /products-services.html
+
+ErrorDocument 404 /404.html
+
+Redirect 301 /employee-welfare.html /careers.html
+Redirect 301 /ethics.html /about-us.html

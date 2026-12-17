@@ -1,0 +1,26 @@
+.cert-page .cert-banner{position:relative;border:0;min-height:clamp(270px,26.3vw,450px);overflow:hidden}
+.cert-page .cert-banner .bound{width:min(87%,1300px)}
+.cert-page .cert-banner .kicker{font:500 16px Roboto,sans-serif;text-transform:none;letter-spacing:0}
+.cert-page .cert-banner .kicker:before{background:var(--accent);height:18px;width:8px;border:0;border-radius:1px}
+.cert-page #certificate-title{font-size:clamp(38px,4.55vw,74px)}
+#certificate-title span{color:#bddc57}
+.cert-summary svg{color:var(--stem)}
+.cert-summary h2 span{color:var(--cert-green)}
+.cert-page .cert-banner p{font-size:clamp(16px,1.5vw,22px);max-width:42ch}
+.cert-page .cert-banner p:after{content:"";display:block;margin-top:20px;width:68px;height:5px;background:var(--accent);border-radius:3px}
+.cert-page .cert-banner:after{content:"";position:absolute;right:0;bottom:0;width:7%;height:52%;background:var(--leaf-gradient);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.camp .cert-summary{background:#f6f6f7;width:min(94%,1320px);margin-block:clamp(38px,4.4vw,68px)}
+.cert-summary a svg{color:var(--stem);width:46px;height:46px;stroke-width:1.65}
+.cert-summary a:hover{color:var(--group)}
+.cert-summary>div svg{width:60px;height:60px}
+.cert-page .cert-summary p{font-size:14px}
+@media(min-width:851px){
+ .camp .cert-summary{grid-template-columns:2.8fr repeat(3,1fr);padding:34px 1.5% 34px 3%}
+ .cert-summary a{border-color:#d6dae1}
+ .cert-page .cert-summary h2{font-size:clamp(25px,2.65vw,36px)}
+}
+@media(max-width:560px){
+ .cert-page .cert-banner{background-color:#07172e88}
+ .cert-page .cert-banner p{max-width:93%}
+}
+

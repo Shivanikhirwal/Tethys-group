@@ -1,0 +1,51 @@
+﻿.client-page{--space:clamp(38px,4.6vw,74px);--green:#287436}
+.clients-hero{position:relative;display:flex;align-items:center;min-height:clamp(250px,25vw,400px);padding-block:40px;background:linear-gradient(90deg,#08192bfc,#0d2341bf 36%,#0c254824 80%),url(../images/home-aerial.webp) center 48%/cover}
+.clients-hero:after{content:"";position:absolute;right:0;bottom:0;width:9%;height:78%;background:var(--leaf-gradient);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.client-page .clients-hero .kicker{color:white;font:500 16px Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none}
+.clients-hero .kicker:before{width:8px;height:18px;border:none;background:var(--leaf);box-shadow:none}
+.client-page .clients-hero h1{font-size:clamp(38px,4.4vw,72px);color:white;line-height:1.08;letter-spacing:-.035em;margin:0}
+.clients-hero h1 span{color:#bddc57}
+.client-page .clients-hero p{max-width:44ch;text-align:left;color:white;font-size:clamp(16px,1.5vw,22px);line-height:1.5;margin:15px 0 0;text-wrap:balance}
+.clients-hero p:after{content:"";display:block;background:var(--leaf-gradient);width:76px;height:5px;border-radius:4px;margin-top:18px}
+.client-page :is(.logo-section,.supply){padding-block:var(--space)}
+.client-page :is(.logo-section,.supply) h2{display:flex;align-items:center;justify-content:center;gap:20px;text-align:center;font-size:clamp(25px,2.8vw,42px);margin:0 0 clamp(28px,3vw,48px)}
+.client-page em{font-style:normal;color:var(--green)}
+.client-page :is(.logo-section,.supply) h2:before,.client-page :is(.logo-section,.supply) h2:after{content:"";width:6%;border-top:3px solid var(--stem);flex:none}
+.logo-section ul,.supply>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.logo-section ul{gap:1px;background:var(--edge)}
+.logo-section li{background:white;padding:clamp(20px,2.1vw,34px) 10px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:start}
+.logo-section img{display:block;width:74%;height:clamp(76px,7vw,114px);max-width:200px;object-fit:contain;margin-bottom:20px}
+.logo-section li:first-child img{max-width:150px}
+.logo-section li strong{font-size:clamp(17px,1.45vw,21px);color:var(--ink);line-height:1.25;letter-spacing:-.02em}
+.logo-section li span{color:var(--muted);font-size:14px;margin-top:4px}
+.client-award{width:min(93%,1280px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;border-radius:12px;padding:clamp(25px,3vw,46px) 4%;background:linear-gradient(100deg,#08192bfa,#102957ed 46%,#10254d87),url(../images/quality-analyst.webp) center 45%/cover}
+.client-award>div{display:flex;gap:22px;align-items:start}
+.client-award svg{width:56px;height:56px;color:#bddc57;flex:none}
+.client-award span{font:700 12px/1.5 Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cee885}
+.client-page .client-award h2{font-size:clamp(24px,2.4vw,36px);color:white;margin:8px 0}
+.client-page .client-award p{font-size:15px;color:white;margin:0;text-align:left;max-width:60ch}
+.client-award img{width:clamp(120px,15vw,188px);background:white;border-radius:6px;padding:16px}
+.client-page .supply article{display:flex;flex-direction:column;align-items:start;padding:0 8%}
+.supply article+article{border-left:1px solid var(--edge)}
+.supply svg{width:54px;height:54px;padding:12px;color:var(--green);background:#edf6ea;border-radius:50%}
+.client-page .supply h3{font-size:20px;margin:14px 0 0}
+.client-page .supply p{font-size:14px;margin:10px 0;text-align:left;line-height:1.6}
+.client-page .supply .more{margin-top:auto;color:var(--group)}
+@media(max-width:760px){
+ .logo-section ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .client-page :is(.logo-section,.supply) h2{gap:10px}
+ .logo-section img{height:64px;margin-bottom:14px}
+ .logo-section li strong{font-size:16px}
+ .logo-section li span{font-size:13px}
+ .client-award>div{gap:12px}
+ .client-award svg{width:36px;height:36px}
+ .client-award img{display:none}
+ .supply>div{grid-template-columns:1fr;gap:18px}
+ .client-page .supply article{padding:0 2%}
+ .supply article+article{border:0;border-top:1px solid var(--edge);padding-top:20px}
+ .clients-hero p{width:90%}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .logo-section img{transition:transform .3s ease}
+ .logo-section li:hover img{transform:scale(1.05)}
+}

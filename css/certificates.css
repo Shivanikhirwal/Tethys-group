@@ -1,0 +1,69 @@
+﻿.cert-page{background:white;--cert-green:#277338}
+.cert-page .cert-banner{
+ display:flex;align-items:center;min-height:clamp(270px,26vw,430px);padding-block:44px;
+ background:linear-gradient(90deg,#09172afc,#0d213acc 35%,#10213b22 73%,transparent),url(../images/mission-companies.webp) 68% 51%/cover;
+ border-bottom:4px solid var(--group)
+}
+.cert-page .cert-banner .kicker{color:white;margin-bottom:12px}
+.cert-banner .kicker:before{border-color:var(--leaf);box-shadow:none;background:var(--leaf)}
+#certificate-title{font-size:clamp(36px,4vw,66px);letter-spacing:-.04em;line-height:1.08;color:white;margin:0}
+#certificate-title span{color:#bddc57}
+.cert-page .cert-banner p{max-width:42ch;text-align:left;color:white;font-size:clamp(16px,1.3vw,21px);line-height:1.5;margin:16px 0 0}
+.cert-summary svg{flex:none;color:var(--stem)}
+.cert-summary h2 span,.cert-summary a:hover{color:var(--cert-green)}
+.camp .cert-summary{margin-block:clamp(38px,5vw,72px);display:grid;grid-template-columns:2.6fr repeat(3,1fr);align-items:center;background:var(--soft);padding:36px 2%;border-radius:12px}
+.cert-summary>div{display:flex;gap:16px;padding-right:22px}
+.cert-summary>div svg{width:50px;height:50px}
+.cert-page .cert-summary h2{font-size:clamp(22px,2.2vw,32px);margin:0 0 10px}
+.cert-page .cert-summary p{font-size:14px;line-height:1.5;margin:0;text-align:left}
+.cert-summary a{color:var(--ink);text-decoration:none;border-left:1px solid var(--edge);text-align:center;font-size:14px;font-weight:700;padding:6px;line-height:1.35}
+.cert-summary a svg{display:block;margin:0 auto 10px;width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#scan-viewer{border:0;max-height:94dvh;max-width:95vw;margin:auto;padding:10px 16px 16px;color:var(--ink)}
+#scan-viewer::backdrop{background:#081526d9}
+#scan-viewer>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#scan-viewer h3{font-size:16px;margin:0}
+#scan-viewer button{font-size:30px;width:44px;height:44px;cursor:pointer;flex:none;border:0;background:none;color:inherit}
+#scan-viewer img{display:block;max-height:78dvh;max-width:100%;margin:auto;cursor:zoom-in}
+html:has(#scan-viewer[open]){overflow:hidden}
+@media(max-width:850px){
+
+ .camp .cert-summary{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px;padding:22px 12px}
+ .cert-summary>div{grid-column:1/-1;padding:0}
+ .cert-summary a:first-of-type{border:0}
+ #certificate-title span{display:block}
+}
+@media(max-width:560px){
+
+ .cert-page .cert-banner{background-position:73% center;background-color:#07172e70;background-blend-mode:normal,multiply}
+ .cert-summary a{font-size:12px;padding:3px 0}
+ .camp .cert-summary{padding-inline:4px}
+ .cert-summary>div{padding-inline:10px}
+ .cert-summary>div svg{width:34px;height:34px}
+ .cert-summary>div{gap:10px}
+
+}
+
+
+﻿#certificates{background:#eef3f6;text-align:center}
+.certificate-stage{background:#eef3f6;text-align:center;padding:48px var(--gap)}
+#certificates .kicker{justify-content:center}
+#certificates #archive-title{font-size:clamp(36px,6vw,96px);letter-spacing:-.045em;max-width:18ch;margin:16px auto;color:var(--group)}
+#certificates h2{font-size:clamp(24px,3vw,44px);margin:0 0 8px}
+#certificates p{margin:auto;max-width:65ch;text-align:center;font:400 14px/1.5 Roboto,sans-serif}
+.certificate-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));margin:32px auto;gap:18px}
+.certificate-cards a{display:block;color:var(--ink);font:600 14px/1.25 Roboto,sans-serif}
+.certificate-cards img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:white;border-radius:7px;box-shadow:0 5px 18px #152c471a}
+.certificate-cards span{display:block;margin-top:7px;text-wrap:balance}
+.certificate-cards a:is(:hover,:focus-visible){z-index:3;text-decoration:underline;text-underline-offset:3px}
+.certificate-cards a:is(:hover,:focus-visible) img{box-shadow:0 0 0 2px var(--leaf),0 10px 25px #152c4726}
+#certificates.moving{height:260svh}
+.moving .certificate-stage{position:sticky;top:var(--head);height:calc(100svh - var(--head));padding:0;overflow:hidden}
+.moving :is(.certificate-heading,.certificate-note){position:absolute;left:5%;width:90%;top:34%;transform:translateY(-50%);pointer-events:none}
+.moving .certificate-note{top:3%;transform:none;opacity:0}
+.moving .certificate-cards{margin:0;display:block}
+.moving .certificate-cards a{position:absolute;top:0;left:50%;will-change:transform}
+.moving .certificate-cards span{font-size:clamp(11px,1vw,15px);width:120%;margin-left:-10%;line-height:1.15}
+@media(max-width:600px){
+ .moving .certificate-cards span{font-size:11px;max-width:29vw;margin-inline:auto;position:relative;left:50%;transform:translateX(-50%)}
+ #certificates p{font-size:13px;line-height:1.38}
+}
