@@ -43,8 +43,8 @@
     <script type="module" src="js/group-view.js"></script>
     <link rel="stylesheet" href="css/site-frame.css?v=1">
 <link rel="stylesheet" href="css/preview.css">
-<script defer src="js/gallery.js?v=uses4"></script>
-<link rel="stylesheet" href="css/sections.css?v=read4"></head>
+<script defer src="js/gallery.js?v=uses5"></script>
+<link rel="stylesheet" href="css/sections.css?v=read5"></head>
 
 <body id="top" class="homepage"><a class="tc-skip" href="#main-content">Skip to content</a>
     <header class="mast"><a class="brand" href="index.html" aria-current="page"><img src="images/group-identity.png"
@@ -210,7 +210,7 @@
             <section id="industries" class="markets block bound">
                 <div class="cap">
                     <div><span class="kicker">Industries we serve</span>
-                        <h2><a href="products-services.html">Where our products are used ↗</a></h2>
+                        <h2>Where our products are used</h2>
                     </div>
                 </div>
                 <div class="applications">
@@ -427,23 +427,20 @@
                 <div class="bound block pair">
                     <div><span class="kicker">Business enquiries</span>
                         <h2>Request a quote</h2>
-                        <p>Share the material, grade, quantity and destination. Our commercial team will review
-                            availability, documentation and delivery requirements.</p>
-                        <div class="reach"><strong>Tethys Chem Private Limited</strong>
-                            <address>Plot No. 17/N, Heavy Industrial Area, Hathkhoj, Bhilai – 490026, Durg,
-                                Chhattisgarh, India</address><a
-                                href="mailto:info@tethyschem.com">info@tethyschem.com</a><a href="tel:+919589091647">+91
-                                95890 91647</a><a href="tel:+918269840893">+91 82698 40893</a><a
-                                href="https://wa.me/919589091647">Chat on WhatsApp</a>
+                        <p>Tell us which material you need and where it should go. Our Bhilai team can help with grades, availability and delivery.</p>
+                        <div class="reach"><a
+                                href="mailto:info@tethyschem.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>info@tethyschem.com</a><a href="tel:+919589091647"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 7q-1-4 2-4Z"/></svg>+91
+                                95890 91647</a><a href="tel:+918269840893"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 7q-1-4 2-4Z"/></svg>+91 82698 40893</a><a
+                                href="https://wa.me/919589091647"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 11a9 9 0 0 1-13 8l-5 2 1.6-5A9 9 0 1 1 21 11Z M8 11h8"/></svg>Chat on WhatsApp</a>
                         </div>
                     </div>
                     <form id="business">
-                        <h3 class="wide">Contact details</h3><span id="contact-form"></span><label>Full name
+                        <span id="contact-form"></span><label>Full name
                             *<input name="name" placeholder="Your full name" autocomplete="name" maxlength="90" pattern=".*\S.*"
                                 required></label><label>Work email *<input name="email" placeholder="you@company.com" type="email"
                                 autocomplete="email" required></label><label>Company<input name="company" placeholder="Company name"
-                                autocomplete="organization"></label><label>Phone / WhatsApp<input name="phone" placeholder="+91"
-                                type="tel" autocomplete="tel"></label><h3 class="wide">Order details</h3><label>Product<select id="interest"
+                                autocomplete="organization"></label><label>Phone / WhatsApp<input name="phone" placeholder="+91 00000 00000"
+                                type="tel" autocomplete="tel"></label><label>Product<select id="interest"
                                 name="product">
                                 <option>Coal Tar Pitch</option>
                                 <option>Specialty Feedstock</option>
@@ -453,12 +450,11 @@
                                 <option>Naphthalene</option>
                                 <option>Pitch melting</option>
                                 <option selected>Other / not sure</option>
-                            </select></label><label>Monthly volume (MT)<input name="volume" placeholder="Tonnes per month" type="number" step="any"
-                                min="0"></label><label class="wide">Subject<input name="subject" placeholder="Optional"
-                                maxlength="140"></label><label class="wide">Your requirements *<textarea name="message" placeholder="Include the grade, delivery location and preferred date."
+                            </select></label><label>Monthly volume (MT)<input name="volume" placeholder="e.g. 100" type="number" step="any"
+                                min="0"></label><label class="wide">Subject<input name="subject" placeholder="e.g. Coal tar pitch enquiry"
+                                maxlength="140"></label><label class="wide">Your requirements *<textarea name="message" placeholder="Grade, delivery location and preferred date"
                                 required rows="4" maxlength="900"></textarea></label>
-                        <div class="wide">
-                            <p class="helper">* Required fields. You’ll review and send the quote request in your email app.</p><button class="primary">Create email draft <span aria-hidden="true">→</span></button>
+                        <div class="wide quote-end"><p class="helper">* Required fields. Review and send in your email app.</p><button class="primary">Create email draft <span aria-hidden="true">→</span></button>
                             <div role="status"><a id="draft" hidden>Open email draft to review and send</a></div>
                         </div>
                     </form>
