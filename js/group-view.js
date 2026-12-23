@@ -1,5 +1,6 @@
-﻿import * as T from './three.module.js'
-import {RoomEnvironment} from './RoomEnvironment.js'
+// three.js is fetched only when this section nears the viewport, and never on slow or data-saver connections.
+let T,RoomEnvironment
+const slowNet=!!navigator.connection?.saveData||/2g|3g/.test(navigator.connection?.effectiveType||'')
 
 const canvas=document.querySelector('.group-model')
 const section=canvas.closest('.group-view')
@@ -11,7 +12,11 @@ function requestDraw(){
 new IntersectionObserver(([entry],observer)=>{
  if(!entry.isIntersecting)return
  observer.disconnect()
- try{build()}catch(error){canvas.hidden=true;console.warn('Plant preview unavailable',error)}
+ if(slowNet){canvas.hidden=true;return}
+ Promise.all([import('./three.module.js'),import('./RoomEnvironment.js')]).then(([three,room])=>{
+  T=three;RoomEnvironment=room.RoomEnvironment
+  build();section.classList.add('gl-ready')
+ }).catch(error=>{console.warn('Plant preview unavailable',error)})
 },{rootMargin:'240px'}).observe(section)
 new IntersectionObserver(([entry])=>{active=entry.isIntersecting;requestDraw()}).observe(section)
 document.addEventListener('visibilitychange',requestDraw)
@@ -33,13 +38,13 @@ function build(){
  studio.dispose?.();pmrem.dispose()
  scene.environmentIntensity=.74
  const key=new T.DirectionalLight(0xfff9eb,1.85)
- key.position.set(-5,10,5);scene.add(key,new T.HemisphereLight(0xf1f9ff,0x99aabb,.91))
+ key.position.set(-5,10,5);scene.add(key,new T.HemisphereLight(0xf1f9ff,0x99a2bb,.91))
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
  renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true
  key.castShadow=true;key.shadow.mapSize.set(2048,1024)
  Object.assign(key.shadow.camera,{left:-11,right:11,top:7,bottom:-7,near:.1,far:28})
  key.shadow.normalBias=.018
- const steel=0xbfcfda,white=0xf1f6fb,blue=0x1e3574,green=0x409847,dark=0x263d54,leaf=0xa4bc38
+ const steel=0xbfc6da,white=0xf1f6fb,blue=0x1e3574,green=0x4d9543,dark=0x263254,leaf=0xa4bc38
  const half=Math.PI/2
  const shapes={box:new T.BoxGeometry(),tube:new T.CylinderGeometry(1,1,1,48),ball:new T.SphereGeometry(1,32,16)}
  const batches=new Map(), temp=new T.Object3D(),base=new T.Object3D()

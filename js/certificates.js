@@ -22,9 +22,9 @@
   const gap=Math.min(w*.93/(portrait?3:5),rowHeight*1.14)
   const size=Math.min(gap*.78,(rowHeight-(portrait?70:48))*.75)
   const fan=Math.min(w*(portrait?.36:.16),h*.33)
-  heading.style.opacity=1-ease(.06,.29)
-  heading.style.translate='0 '+(-ease(.06,.29)*46)+'px'
-  note.style.opacity=ease(.28,.48)
+  heading.style.opacity=1-ease(.2,.3)
+  heading.style.translate='0 '+(-ease(.2,.3)*46)+'px'
+  note.style.opacity=ease(.3,.42)
   cards.forEach((card,i)=>{
    const n=i-4,delay=(4-Math.abs(n))*.042
    const lift=ease(.06+delay,.29+delay)
@@ -75,24 +75,3 @@ function revealScan(){
 addEventListener('hashchange',revealScan)
 addEventListener('load',revealScan)
 document.querySelectorAll('.cert-summary a').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)requestAnimationFrame(revealScan)}));
-(()=>{
- const viewer=document.querySelector('#scan-viewer')
- if(!viewer?.showModal)return
- const image=viewer.querySelector('img')
- for(const link of document.querySelectorAll('.certificate-cards a')){
-  link.setAttribute('aria-haspopup','dialog')
-  link.addEventListener('click',event=>{
-   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
-   event.preventDefault()
-   viewer.querySelector('h3').textContent=link.textContent.trim()
-   viewer.querySelector('a').href=image.src=link.href
-   viewer.showModal()
-  })
- }
- viewer.querySelector('button').onclick=()=>viewer.close()
- viewer.onclick=event=>{
-  if(event.target!==viewer)return
-  const r=viewer.getBoundingClientRect()
-  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)viewer.close()
- }
-})()

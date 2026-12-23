@@ -36,9 +36,9 @@
    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr)
    ctx.setTransform(dpr,0,0,dpr,0,0)
    gradient=ctx.createLinearGradient(0,0,width,0)
-   gradient.addColorStop(0,'#488bb2')
-   gradient.addColorStop(.5,'#70b3a3')
-   gradient.addColorStop(1,'#75a133')
+   gradient.addColorStop(0,'#4864b2')
+   gradient.addColorStop(.5,'#79b370')
+   gradient.addColorStop(1,'#89a133')
    if(!motion.matches)canvas.drawMesh(0)
    else if(active.has(canvas.drawMesh))start()
   }

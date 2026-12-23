@@ -1,16 +1,16 @@
-import * as THREE from './three.module.js'
-import {RoomEnvironment} from './RoomEnvironment.js'
+// three.js is fetched by initSamples, so the homepage does not download it up front.
+let THREE, RoomEnvironment
 
 export const PRODUCTS = [
  {name:'Coal tar pitch', page:'coal-tar-pitch.html', line:'Pencil · granulated · powder', kind:'pencils', glow:'#7d93b8', ink:'#c3d1e8',
   desc:'Solid pencil pitch for refractories and carbon electrodes.'},
- {name:'Specialty feedstock', page:'specialty-feedstock.html', line:'Selected coal tar fractions', kind:'oil', liquid:0x5a300c, glow:'#d0913f', ink:'#ebbd7e',
+ {name:'Specialty feedstock', page:'specialty-feedstock.html', line:'Selected coal tar fractions', kind:'oil', liquid:0x5a300c, glow:'#d0733f', ink:'#eba57e',
   desc:'Selected coal tar fractions for specific industrial requirements.'},
- {name:'Carbon black oil', page:'carbon-black-oil.html', line:'Carbon black feedstock', kind:'oil', liquid:0x0d0d10, glow:'#54b948', ink:'#9bd98f',
+ {name:'Carbon black oil', page:'carbon-black-oil.html', line:'Carbon black feedstock', kind:'oil', liquid:0x0d0d10, glow:'#54b948', ink:'#9fd197',
   desc:'Feedstock for the carbon black used in tyres and rubber products.'},
- {name:'Anthracene oil', page:'anthracene-oil.html', line:'Coal tar distillation fraction', kind:'oil', liquid:0x2f2d0d, glow:'#b5a23a', ink:'#e0d27a',
+ {name:'Anthracene oil', page:'anthracene-oil.html', line:'Coal tar distillation fraction', kind:'oil', liquid:0x2f2d0d, glow:'#9ab53a', ink:'#c6d981',
   desc:'A heavy oil fraction from coal tar distillation for industrial processing.'},
- {name:'Creosote oil', page:'creosote-oil.html', line:'HCO · ATO fractions', kind:'oil', liquid:0x381a0a, glow:'#a8552a', ink:'#e0956a',
+ {name:'Creosote oil', page:'creosote-oil.html', line:'HCO · LCO fractions', kind:'oil', liquid:0x381a0a, glow:'#a8552a', ink:'#e0956a',
   desc:'Specialty coal tar oil for industrial applications.'},
  {name:'Naphthalene', page:'naphthalene.html', line:'Refined flakes or powder', kind:'flakes', glow:'#dfe7f1', ink:'#f2f6fb',
   desc:'Refined naphthalene for resin and chemical manufacturing.'}
@@ -29,8 +29,8 @@ function labelTexture(prod, renderer){
  const g = cv.getContext('2d')
  g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, W, H)
  g.fillStyle = '#54b948'; g.fillRect(0, 0, W, 22)
- g.fillStyle = '#001f4b'; g.fillRect(0, H - 150, W, 150)
- g.textAlign = 'center'; g.fillStyle = '#001f4b'
+ g.fillStyle = '#042447'; g.fillRect(0, H - 150, W, 150)
+ g.textAlign = 'center'; g.fillStyle = '#042447'
  g.font = '700 54px Roboto, sans-serif'; g.letterSpacing = '18px'
  g.fillText('TETHYS CHEM', W / 2 + 9, 170)
  g.letterSpacing = '0px'
@@ -38,8 +38,8 @@ function labelTexture(prod, renderer){
  while (g.measureText(prod.name).width > 1080 && size > 80) { size -= 4; g.font = `600 ${size}px Roboto, sans-serif` }
  g.fillText(prod.name, W / 2, 420)
  g.fillStyle = '#54b948'; g.fillRect(W / 2 - 90, 480, 180, 6)
- g.fillStyle = '#1d3350'; g.font = '600 66px Roboto, sans-serif'; g.fillText(prod.line, W / 2, 600)
- g.fillStyle = '#4a5d73'; g.font = '500 54px Roboto, sans-serif'; g.fillText('Coal tar derived · Bhilai, India', W / 2, 700)
+ g.fillStyle = '#1d2b50'; g.font = '600 66px Roboto, sans-serif'; g.fillText(prod.line, W / 2, 600)
+ g.fillStyle = '#4a5573'; g.font = '500 54px Roboto, sans-serif'; g.fillText('Coal tar derived · Bhilai, India', W / 2, 700)
  g.fillStyle = '#ffffff'; g.font = '700 42px Roboto, sans-serif'; g.letterSpacing = '10px'
  g.fillText('TDS & SDS ON REQUEST', W / 2 + 5, H - 60)
  // fade the wrapped edges
@@ -133,7 +133,7 @@ function buildJar(prod, renderer, i){
 }
 
 // Reversible product assembly and six-sample display.
-export function initSamples(){
+export async function initSamples(){
  const sec=document.querySelector('#samples'), pin=sec.querySelector('.pin')
  const $=s=>pin.querySelector(s)
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -144,6 +144,11 @@ export function initSamples(){
   lineup.append(link)
   return link
  })
+ const slowNet=!!navigator.connection?.saveData||/2g|3g/.test(navigator.connection?.effectiveType||'')
+ if(!slowNet)try{
+  [THREE,{RoomEnvironment}]=await Promise.all([import('./three.module.js'),import('./RoomEnvironment.js')])
+ }catch{}
+ if(!THREE){sec.classList.add('static');return {goTo:i=>names[i].focus(),layout(){}}}
  let renderer
  try {renderer=new THREE.WebGLRenderer({canvas:$('#gl'),alpha:true,antialias:true})}
  catch {sec.classList.add('static');return {goTo:i=>names[i].focus(),layout(){}}}
@@ -196,7 +201,7 @@ export function initSamples(){
   const intro=1-ease(1.02,1.2)
   fade($('.intro'),intro)
   fade($('.detail'),ease(1.2,1.4)-ease(2.56,2.94))
-  fade($('.finish'),ease(2.72,3)-ease(3.18,3.58))
+  fade($('.finish'),ease(2.94,3.08)-ease(3.24,3.42)) // no overlap with .detail or the lineup title
   fade(lineup,ease(3.42,3.97)*(1-ease(4.32,4.58)))
   if(pendingProduct && !lineup.inert){
    pendingProduct.focus({preventScroll:true})
@@ -259,7 +264,7 @@ export function initSamples(){
   PRODUCTS.forEach((prod,i)=>{
    const jar=buildJar(prod,renderer,i)
    const base=new THREE.Group()
-   for(const [radius,y,height,color] of [[.554,-.54,.085,0x254360],[.556,-.58,.009,0x83cb65]]){
+   for(const [radius,y,height,color] of [[.554,-.54,.085,0x253560],[.556,-.58,.009,0x7bbf71]]){
     const mesh=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,height,80),new THREE.MeshStandardMaterial({color,metalness:.48,roughness:.36}))
     mesh.position.y=y;base.add(mesh)
    }

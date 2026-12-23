@@ -1,55 +1,102 @@
-const menu=document.querySelector('#menu'),nav=document.querySelector('#nav')
 const home=document.body.classList.contains('homepage')
-const toggles=[...nav.querySelectorAll('.expand')]
-function showSubmenu(active){
- for(const toggle of toggles){
-  const open=toggle===active
-  document.getElementById(toggle.getAttribute('aria-controls')).hidden=!open
-  toggle.setAttribute('aria-expanded',String(open))
- }
-}
-function mobileOpen(on){
- nav.classList.toggle('open',on)
- menu.setAttribute('aria-expanded',on)
-}
-for(const toggle of toggles)toggle.addEventListener('click',e=>{
- e.stopPropagation()
- showSubmenu(toggle.getAttribute('aria-expanded')==='false'?toggle:null)
-})
-menu.addEventListener('click',()=>{showSubmenu();if(!home||!menu.onclick)mobileOpen(!nav.classList.contains('open'))})
-document.addEventListener('click',e=>{showSubmenu();if(!menu.contains(e.target))mobileOpen(false)})
-document.addEventListener('keydown',e=>{
- if(e.key!=='Escape')return
- const active=toggles.find(toggle=>toggle.getAttribute('aria-expanded')==='true')
- if(active){e.stopImmediatePropagation();showSubmenu();active.focus()}
- else if(nav.classList.contains('open')){mobileOpen(false);menu.focus()}
-},true)
-document.addEventListener('focusin',e=>{
- if(!e.target.closest('#nav'))showSubmenu()
- if(!e.target.closest('.mast'))mobileOpen(false)
-})
 const form=document.querySelector('#business')
 if(form){
 const field=form.elements,params=new URLSearchParams(location.search),draft=document.querySelector('#draft')
-const query=(params.get('product')||'').toLowerCase()
+const requested=(params.get('product')||'').toLowerCase().replaceAll('-',' ')
+const aliases=new Map([['coal tar pitch','coal tar binder pitch'],['creosote oil','creosote oil (hco/lco)'],['creosote oil (hco/ato)','creosote oil (hco/lco)'],['naphthalene','refined naphthalene'],['pitch melting','solid pitch melting']])
+const query=aliases.get(requested)||requested
 if(query)for(const option of field.product.options)if(query===option.value.toLowerCase()||query.replaceAll('-',' ')===option.value.toLowerCase())option.selected=true
+const details=field.product.closest('details')
+const general='Other / not sure'
+if(details && (query || params.get('doc')==='tds'))details.open=true
 if(params.get('doc')==='tds'){
  field.subject.value='Technical data and safety sheets'
- field.message.value='Please send the TDS and SDS for '+field.product.value+'.'
+ const grade=params.get('grade')
+ const gradeName=()=>field.product.value==='Creosote Oil (HCO/LCO)' && ['HCO','LCO'].includes(grade)
+   ? (grade==='HCO'?'Heavy Creosote Oil (HCO)':'Light Creosote Oil (LCO)') : field.product.value
+ const documentRequest=()=>field.product.value===general
+   ? 'Please help me identify the right grade and share its technical and safety data sheets.'
+   : 'Please send the TDS and SDS for '+gradeName()+'.'
+ let template=documentRequest()
+ field.message.value=template
+ field.product.addEventListener('change',()=>{
+  if(field.message.value===template)field.message.value=template=documentRequest()
+ })
 }
-form.addEventListener('input',()=>{draft.hidden=true;field.message.setCustomValidity('')})
+const api=window.TethysEnquiry
+const sendDirect=!!api?.endpoint
+const submit=form.querySelector('button:not([type=button])')
+const status=document.createElement('span')
+const copy=document.createElement('button')
+copy.type='button'
+copy.className='copy-draft'
+copy.textContent='Copy email text'
+draft.before(status)
+draft.after(copy)
+if(sendDirect){
+ submit.textContent='Send enquiry'
+ form.querySelector('[data-delivery]').textContent='Send your details to our business team.'
+}
+let revision=0
+function resetDraft(){
+ revision++
+ draft.hidden=true
+ draft.removeAttribute('href')
+ field.message.setCustomValidity('')
+ copy.hidden=true
+ status.textContent=''
+}
+resetDraft()
+form.addEventListener('input',resetDraft)
+copy.addEventListener('click',async()=>{
+ const mail=new URL(draft.href)
+ const text='To: '+mail.pathname+'\nSubject: '+mail.searchParams.get('subject')+'\n\n'+mail.searchParams.get('body')
+ try{
+  await navigator.clipboard.writeText(text)
+  status.textContent='Copied. Paste into your email app and send to '+api.email+'.'
+ }catch{
+  status.textContent=text
+  const range=document.createRange()
+  range.selectNodeContents(status)
+  const selection=window.getSelection()
+  selection.removeAllRanges()
+  selection.addRange(range)
+ }
+})
 form.addEventListener('submit',async e=>{
  e.preventDefault()
- e.stopImmediatePropagation()
+ if(submit.disabled)return
  const d=Object.fromEntries(new FormData(form))
  if(!d.message.trim()){field.message.setCustomValidity('Please describe your requirement.');field.message.reportValidity();return}
- if(!d.subject)d.subject='Enquiry about '+d.product
- const api=window.TethysEnquiry
- if(api.endpoint){
- const response=await api.submit(d)
- if(response.ok){draft.parentElement.textContent='Thank you. Your enquiry was sent.';return}
+ if(!d.subject.trim())d.subject=d.product===general?'General enquiry':'Enquiry about '+d.product
+ if(!api){
+  draft.href=form.action
+  draft.textContent='Email info@tethyschem.com directly and include your enquiry details.'
+  draft.hidden=false
+  draft.focus()
+  return
  }
- draft.href=api.mailto(d);draft.hidden=false;draft.focus()
+ if(sendDirect){
+  const version=revision
+  submit.disabled=true
+  submit.textContent='Sending...'
+  const response=await api.submit(d)
+  submit.disabled=false
+  submit.textContent='Send enquiry'
+  if(response.ok){
+   if(version===revision){form.reset();resetDraft()}
+   status.textContent='Thank you. Your enquiry is in our inbox.'
+   return
+  }
+  if(version!==revision)return
+  status.textContent='Delivery could not be confirmed. You can use the email draft instead.'
+ }else{
+  status.textContent='Draft ready. Send it from your email app to '+api.email+'.'
+ }
+ draft.href=api.mailto(d)
+ draft.hidden=false
+ copy.hidden=false
+ draft.focus()
 },true)
 }
 // Reveal each value once, keeping the actual figures and their spoken labels stable.
@@ -64,13 +111,15 @@ if(figures && 'IntersectionObserver' in window && Element.prototype.animate){
    if(home&&index===0){
     const value=cell.querySelector('dd')
     const text=value.lastChild
-    const final='84,000'
+    const final=text.nodeValue.trim()
+    const amount=Number(final.replaceAll(',',''))
+    if(!Number.isFinite(amount))return
     value.setAttribute('aria-label',final)
     const start=performance.now()
     function count(now){
      const fraction=Math.min(1,Math.max(0,(now-start)/1450))
      if(fraction===1||matchMedia('(prefers-reduced-motion: reduce)').matches){text.nodeValue=final;return}
-     text.nodeValue=Math.round(84000*(1-(1-fraction)**3)).toLocaleString('en-US')
+     text.nodeValue=Math.round(amount*(1-(1-fraction)**3)).toLocaleString('en-US')
      requestAnimationFrame(count)
     }
     requestAnimationFrame(count)
