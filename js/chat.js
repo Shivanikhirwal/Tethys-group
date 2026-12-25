@@ -119,7 +119,7 @@
   const sales = ['Specifications','Get a quote','Request TDS','All products']
   const contact = ['Contact the team','/contact-us']
   const whatsapp = ['WhatsApp','https://wa.me/919589091647']
-  const pageProduct = products.find(p => location.pathname==='/'+p.slug)
+  const pageProduct = products.find(p => location.pathname.endsWith('/'+p.slug+'.html'))
   if (pageProduct) get('.question').textContent = 'Need help with a grade?'
   let current, pending
   const voice = window.speechSynthesis
@@ -202,7 +202,7 @@
     if (/^(how are you|how’s it going|how is it going)/.test(q))
       return reply('Thanks for asking! I’m ready to help. What are you working on today?')
     if (/who are you|your name|are you (a |an )?(bot|human|real|ai)/.test(q))
-      return reply('I’m Tara, the website guide for Tethys Group. I can help with products and quotes, or put you in touch with someone in Bhilai.',[contact,whatsapp])
+      return reply('I’m Tara, the website guide for Tethys Group. I can help with products and quotes, or put you in touch with someone in Tethys Group.',[contact,whatsapp])
     if (/^(thank you|thanks|thank u|thx)( very much| a lot| tara)?[.! ]*$/.test(q))
       return reply('You’re welcome! Is there anything else you’d like to know?',[],current ? sales : home)
     if (/^(bye|goodbye|no thanks|that’s all|no thank you)[.! ]*$/.test(q))
@@ -226,11 +226,11 @@
     const p = current
     const form = '/contact-us?product='+(p?.slug || '')
     if (topic === 'careers' || /career|jobs?|vacanc|internship|resume|\bcv\b|hiring|recruit/.test(q))
-      return reply('Our Bhilai teams work in plant operations, quality control, maintenance and commercial support. See how to express interest in future openings or email your CV.',[['Careers','/careers'],['Email your CV','mailto:info@tethyschem.com?subject=Career%20enquiry']])
+      return reply('Our Tethys Group teams work in plant operations, quality control, maintenance and commercial support. See how to express interest in future openings or email your CV.',[['Careers','/careers'],['Email your CV','mailto:info@tethyschem.com?subject=Career%20enquiry']])
     if (topic === 'address' || /address|where (are|is)|located|location|visit|directions|map\b/.test(q))
-      return reply('Both facilities are in Hathkhoj, Bhilai, Chhattisgarh, India.\n\nTethys Chem refinery — Plot 17/N, Heavy Industrial Area, 490026.\n\nTethys Hydrocarbon melting station — Plots 36 & 37, Engineering Park, Heavy Industrial Area, 490024.\n\nPlease call before visiting.',[['View locations','/contact-us#offices'],['Call the office','tel:+919589091647']])
+      return reply('Both facilities are in Hathkhoj, Chhattisgarh, India.\n\nTethys Chem refinery — Plot 17/N, Heavy Industrial Area, 490026.\n\nTethys Hydrocarbon melting station — Plots 36 & 37, Engineering Park, Heavy Industrial Area, 490024.\n\nPlease call before visiting.',[['View locations','/contact-us#offices'],['Call the office','tel:+919589091647']])
     if (topic === 'contact' || /contact|whats\s?app|phone|call|email|e mail|human|talk|speak|sales team/.test(q))
-      return reply('Reach the Bhilai team on +91 95890 91647 or +91 82698 40893, or email info@tethyschem.com.',[whatsapp,['Call','tel:+919589091647'],['Email','mailto:info@tethyschem.com'],contact])
+      return reply('Reach the Tethys Group team on +91 95890 91647 or +91 82698 40893, or email info@tethyschem.com.',[whatsapp,['Call','tel:+919589091647'],['Email','mailto:info@tethyschem.com'],contact])
     if (intent === 'quote' || intent === 'docs') {
       const docs = intent === 'docs'
       return reply(docs ? 'Request technical and safety data sheets from the team. Include the grade and any other documents you need.' :
@@ -242,20 +242,20 @@
       return reply(p.name+' — indicative industry ranges\n\n'+p.specs.join('\n')+'\n\nThese are typical ranges for this product class, not Tethys batch values. Each grade is confirmed on its technical data sheet.',[['Full specification','/'+p.slug]],sales.slice(1))
     }
     if (/melting|molten|liquid pitch/.test(q))
-      return reply('Tethys Hydrocarbon melts solid pitch in Bhilai and schedules molten pitch deliveries around your unloading window. Contact the team to discuss your receiving setup.',[['Pitch melting','/solid-pitch-melting'],['Molten supply','/molten-pitch-supply']],sales)
+      return reply('Tethys Hydrocarbon melts solid pitch in Hathkhoj and schedules molten pitch deliveries around your unloading window. Contact the team to discuss your receiving setup.',[['Pitch melting','/solid-pitch-melting'],['Molten supply','/molten-pitch-supply']],sales)
     if (found || (p && /uses?|applications?|forms?|tell me more/.test(q)))
       return reply('We supply '+p.name+'. '+p.description+'\n\nWould you like the specifications or a quote?',[['View material','/'+p.slug]],sales)
     if (topic === 'products' || /product|materials?|catalog|range|sell|supply|manufacture|what do you make/.test(q)) return list(null)
     if (topic === 'services' || /services?|distill|lab\b|testing|grade|dispatch|packaging|shipping|delivery/.test(q))
       return reply('Tethys Chem refines coal tar, tests materials and helps select grades and arrange dispatch. Tethys Hydrocarbon melts pitch and supplies it in liquid form.',[['Services','/products-services'],['Testing','/laboratory-testing'],['Grades','/grade-selection'],['Dispatch','/packaging-and-dispatch']])
     if (topic === 'certificates' || /iso|certif|award|accredit/.test(q)) return reply('The awards and certificates page includes the company’s ISO certifications, certificate references and customer recognition.',[['View certificates','/awards-certifications']])
-    if (topic === 'leadership' || /founder|owner|leadership|director|ceo/.test(q)) return reply('Govind Mandal is the founder and CEO. Meet the team behind Tethys Group in Bhilai.',[['Leadership','/leadership']])
+    if (topic === 'leadership' || /founder|owner|leadership|director|ceo/.test(q)) return reply('Govind Mandal is the founder and CEO. Meet the team behind Tethys Group.',[['Leadership','/leadership']])
     if (topic === 'clients' || /client|customers|partners/.test(q)) return reply('The website lists clients and industry partners including BKT, Hindalco and BALCO.',[['Our clients','/our-clients']])
     if (/csr|ehs|environment|sustainability|safety/.test(q)) return reply('Explore the group’s community, environmental and workplace safety initiatives.',[['Community','/csr'],['Environment and safety','/ehs']])
     if (topic === 'history' || /about|company|history|capacity|tethys|who are you|what do you do|started|established/.test(q))
-      return reply('Tethys Group processes coal tar into carbon materials and specialty chemicals in Bhilai, India. Operations began in 2001 as SS Udhyog. Tethys Chem acquired the operation in 2018. Tethys Hydrocarbon opened its melting station in 2022.',[['About us','/about-us'],['History','/company-history']])
+      return reply('Tethys Group processes coal tar into carbon materials and specialty chemicals in Chhattisgarh, India. Operations began in 2001 as SS Udhyog. Tethys Chem acquired the operation in 2018. Tethys Hydrocarbon opened its melting station in 2022.',[['About us','/about-us'],['History','/company-history']])
     if (/^(hi|hello|hey|help|namaste)\b/.test(q)) return reply('Hello! What would you like to know about Tethys Group?')
-    reply('I’m not sure I understood. Could you tell me a little more? You can also speak with our Bhilai team directly.',[contact,whatsapp])
+    reply('I’m not sure I understood. Could you tell me a little more? You can also speak with our Tethys Group team directly.',[contact,whatsapp])
   }
   function reset() {
     stopReading()

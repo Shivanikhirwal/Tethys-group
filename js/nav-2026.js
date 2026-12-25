@@ -172,3 +172,25 @@ function staticUrl(href){
   window.addEventListener('scroll',scroll,{passive:true})
   scroll()
 })()
+
+/* Justified text everywhere: text that the design centres or right-aligns keeps that on its
+   last line, everything else is justified (rule in css/type.css, switched on by html.tj). */
+;(()=>{
+  const root=document.documentElement
+  document.querySelectorAll('p,li,dd,blockquote,figcaption').forEach(el=>{
+    const a=getComputedStyle(el).textAlign
+    if(a==='center')el.classList.add('tj-c')
+    else if(a==='right'||a==='end')el.classList.add('tj-r')
+  })
+  root.classList.add('tj')
+  // a column so narrow that a line holds only three or four words cannot be justified
+  // without wide gaps: those few keep a straight left edge instead
+  const els=[...document.querySelectorAll('p,li,dd,blockquote,figcaption')]
+  const fit=()=>els.forEach(el=>{
+    el.classList.remove('tj-n')
+    const w=el.clientWidth;if(!w)return
+    el.classList.toggle('tj-n',w/(parseFloat(getComputedStyle(el).fontSize)*.5)<24)
+  })
+  let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,200)})
+  requestAnimationFrame(fit);addEventListener("load",()=>{fit();setTimeout(fit,1200)})
+})()

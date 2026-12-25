@@ -1,13 +1,1 @@
-﻿// Keep a single operation visible next to its image, including on older browsers.
-(() => {
-  const topics = [...document.querySelectorAll('.pf-copy details')]
-  for (const topic of topics) {
-    topic.querySelector('summary').addEventListener('click', event => {
-      if (topic.open) event.preventDefault()
-      else for (const other of topics) other.open = false
-    })
-    topic.addEventListener('toggle', () => {
-      topic.querySelector('summary').setAttribute('aria-disabled', String(topic.open))
-    })
-  }
-})()
+(()=>{const t=[...document.querySelectorAll(".pf-copy details")];for(const e of t)e.querySelector("summary").addEventListener("click",o=>{if(e.open)o.preventDefault();else for(const r of t)r.open=!1}),e.addEventListener("toggle",()=>{e.querySelector("summary").setAttribute("aria-disabled",String(e.open))})})();
